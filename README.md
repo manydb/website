@@ -1,6 +1,6 @@
 # manydb landing page
 
-Next.js (static export) and Tailwind v4. Nothing here touches the app's own web UI in `../web`.
+Next.js (static export) and Tailwind v4. The app's own web UI is a separate repository, [manydb/web](https://github.com/manydb/web).
 
 ```sh
 npm install
@@ -14,7 +14,9 @@ npm run build      # static files in out/
 Re-record them after a UI change:
 
 ```sh
-make up && docs/tools/seed.sh && make web build     # from the repo root
+# from the folder that holds engine/, docs/ and website/ side by side
+(cd engine && make up && make web build)
+docs/tools/seed.sh
 (cd docs/tools && npm install && npx playwright install ffmpeg)
 website/scripts/record.sh                           # or: website/scripts/record.sh edit query
 ```

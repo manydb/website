@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Re-records the landing page's clips (public/video) from the real web UI.
-# Needs: `make up`, docs/tools/seed.sh, `make web build` (the ./manydb binary), docs/tools `npm install`, ffmpeg, cwebp.
+# Needs the engine and docs repositories cloned next to this one: `make up` and `make web build` in engine (the
+# engine/manydb binary), docs/tools/seed.sh, docs/tools `npm install`, ffmpeg, cwebp.
 #   website/scripts/record.sh [browse edit query prod phone]
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"; root="$(cd "$here/../.." && pwd)"

@@ -26,6 +26,6 @@ export const ENGINES: { name: string; slug?: string; mark?: string; body: string
   { name: 'libSQL', mark: 'lib', body: '#5d7bd6', color: '#7d9bf0' },
 ]
 
-export const GH = 'https://github.com/outofmemry/manydb'
-export const DOCS = 'https://outofmemry.github.io/manydb/'
+export const GH = 'https://github.com/manydb/engine'
+export const DOCS = 'https://manydb.github.io/docs/'
 export const BREW = 'brew install --HEAD outofmemry/tap/manydb'
