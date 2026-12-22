@@ -2,8 +2,8 @@
 // The landing page: rounded panels on a dark page. Every moving picture is a recording of the real web UI
 // against the docs demo databases (see website/README.md); the terminal UI appears once, near the end.
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { ArrowOut, Assistant, Chevron, Diff, Documents, DownloadGlyph, ErDiagram, Filters, History, ImportExport, PasteUrl, Plugins, PreviewSql, SafeMode, Structure } from './icons'
-import { BREW, DOCS, ENGINES, GH } from '@/lib/site'
+import { ArrowOut, Assistant, AuditLog, Chevron, Diff, Documents, DownloadGlyph, ErDiagram, Filters, History, ImportExport, Keychain, Masking, Migrations, Notebooks, PasteUrl, Plugins, PreviewSql, SafeMode, Schedule, Sharing, Structure, Undo } from './icons'
+import { BREW, DOCS, ENGINES, GH, MCP_DOCS } from '@/lib/site'
 import { Capsules } from './Capsules'
 import { Brand } from './logo'
 import { Clip, CopyLine, EngineLogo, Feature, Lead, Pill, Window } from './ui'
@@ -117,13 +117,14 @@ const CMDS: Cmd[] = [
   { title: 'Serve the tools over stdio.', cmd: 'manydb --mcp', note: 'Waits on stdin for the client, and exits when it closes.' },
   { title: 'Open the web UI for this machine.', cmd: 'manydb --frontend', out: ['manydb web UI: http://127.0.0.1:7788/'] },
   { title: 'Ask for a token as well.', cmd: 'manydb --frontend --secure', out: ['manydb web UI: http://127.0.0.1:7788/#token=4f0d9c2e7b1a8e35d6c0f9a2b7e41c58'] },
-  { title: 'List every key binding.', cmd: 'manydb -keys', out: ['prefix: C-d   (every action below is: prefix, then the key)', '', '[global]', '  help                       ?          list key bindings', '  open_anything              p          open anything', '  open_connection            K          open connection', '  new_query_tab              e          new SQL editor tab', '  …'] },
+  { title: 'List every key binding.', cmd: 'manydb -keys', out: ['prefix: C-d   (every action below is: prefix, then the key; "-n" bindings need no prefix)', '', '[global]', '  help                       ?          list key bindings', '  open_anything              p          open anything', '  open_connection            K          open connection', '  new_query_tab              e          new SQL editor tab', '  …'] },
 ]
 
 export function Agents() {
   const [i, setI] = useState(0)
   const [typed, setTyped] = useState(0)
   const picked = useRef(false)
+  const held = useRef(false) // the pointer or the focus is in the panel: someone is reading it
   const box = useRef<HTMLDivElement>(null)
   const c = CMDS[i]
   useEffect(() => { // type the command out, as a terminal would show it
@@ -136,12 +137,12 @@ export function Agents() {
     let on = false
     const io = new IntersectionObserver(([e]) => { on = e.isIntersecting }, { threshold: 0.4 })
     io.observe(box.current!)
-    const t = setInterval(() => { if (on && !picked.current && !matchMedia('(prefers-reduced-motion: reduce)').matches) setI((n) => (n + 1) % CMDS.length) }, 5200)
+    const t = setInterval(() => { if (on && !picked.current && !held.current && !matchMedia('(prefers-reduced-motion: reduce)').matches) setI((n) => (n + 1) % CMDS.length) }, 5200)
     return () => { io.disconnect(); clearInterval(t) }
   }, [])
   const done = typed >= c.cmd.length
   return (
-    <section ref={box} className={`${PANEL} grid gap-12 glow text-moon lg:grid-cols-[5fr_6fr] ${PAD} lg:py-24`}>
+    <section ref={box} onMouseEnter={() => { held.current = true }} onMouseLeave={() => { held.current = false }} onFocus={() => { held.current = true }} onBlur={() => { held.current = false }} className={`${PANEL} grid gap-12 glow text-moon lg:grid-cols-[5fr_6fr] ${PAD} lg:py-24`}>
       <div className="flex flex-col justify-center">
         <h2 className="m-0 max-w-[17ch] text-[clamp(26px,2.4vw,34px)] font-medium leading-[1.15] tracking-[-.02em]">An MCP server your AI client can drive</h2>
         <ul className="m-0 mt-9 list-none p-0">
@@ -151,16 +152,16 @@ export function Agents() {
                 <Chevron className={`size-4 shrink-0 transition-transform duration-300 ${n === i ? 'rotate-90' : ''}`} />{x.title}
               </button>
               <div className={`grid transition-[grid-template-rows] duration-300 ${n === i ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
-                <div className="overflow-hidden"><code className="mb-2 ml-7 block w-fit max-w-[calc(100%-28px)] overflow-x-auto whitespace-nowrap rounded-[10px] bg-white/6 px-4 py-2.5 font-mono text-[13.5px]"><span className="text-moon-2">$ </span><span className="text-red">manydb</span>{x.cmd.slice(8)}</code></div>
+                <div className="overflow-hidden"><code className="mb-2 ml-7 block w-fit max-w-[calc(100%-28px)] overflow-x-auto whitespace-nowrap rounded-[10px] bg-white/6 px-4 py-2.5 font-mono text-[13.5px]"><span className="text-moon-2">$ </span><span className="text-red">manydb</span>{x.cmd.slice('manydb'.length)}</code></div>
               </div>
             </li>
           ))}
         </ul>
         <p className="m-0 mt-8 max-w-[46ch] text-[16px] text-moon-2">Each client gets a named token scoped to read-only, read-write or full access, limited to the connections you list.</p>
-        <div className="mt-6 flex flex-wrap gap-2"><Pill onDark href={DOCS}>MCP docs <ArrowOut /></Pill><Pill onDark href={GH}>Source <ArrowOut /></Pill></div>
+        <div className="mt-6 flex flex-wrap gap-2"><Pill onDark href={MCP_DOCS}>MCP docs <ArrowOut /></Pill><Pill onDark href={GH}>Source <ArrowOut /></Pill></div>
       </div>
       <div className="relative min-h-[360px] rounded-[16px] bg-[radial-gradient(rgba(255,255,255,.09)_1px,transparent_1px)] [background-size:18px_18px] lg:p-10">
-        <div className="overflow-hidden rounded-[14px] bg-[#0a0b10] shadow-[0_40px_100px_-30px_rgba(0,0,0,.9)] ring-1 ring-white/10" aria-live="polite">
+        <div className="overflow-hidden rounded-[14px] bg-[#0a0b10] shadow-[0_40px_100px_-30px_rgba(0,0,0,.9)] ring-1 ring-white/10">
           <div className="flex items-center gap-2 border-b border-white/6 px-4 py-3 text-[12.5px] text-moon-2"><Brand size={16} /><b className="font-medium text-moon">manydb</b> ~/code/shop</div>
           <pre className="m-0 min-h-[300px] overflow-x-auto whitespace-pre-wrap break-all px-5 py-4 font-mono text-[13px] leading-[1.75]">
             <span className="text-green">❯ </span>{c.cmd.slice(0, typed)}{!done && <i className="inline-block h-[1em] w-[.55em] translate-y-[2px] animate-blink bg-moon" />}
@@ -230,6 +231,14 @@ const FEATS = [
   [ErDiagram, 'ER diagram', 'Drawn from your foreign keys.'],
   [Plugins, 'Plugins', 'Add your own, in JavaScript or SQL.'],
   [Assistant, 'AI assistant', 'Writes SQL blocks you can run.'],
+  [Undo, 'Undo a commit', 'Take back edits you have already sent.'],
+  [Keychain, 'Keychain', 'Keep passwords in the system keychain.'],
+  [Schedule, 'Scheduled queries', 'Run them on a timer, and get an alert.'],
+  [Sharing, 'Shared folders', 'Share saved queries and boards with a team.'],
+  [Migrations, 'Migration files', 'Save a schema diff as up and down scripts.'],
+  [Notebooks, 'Notebooks', 'Text, queries and results on one page.'],
+  [Masking, 'Column masking', 'Hide emails and tokens in every result.'],
+  [AuditLog, 'Audit log', 'A record of every statement that was sent.'],
 ] as const
 
 export function Features() {
@@ -273,7 +282,7 @@ export function Install() {
       <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-6 text-[15px] text-ink-2 md:grid-cols-[1.5fr_1fr_1fr]">
         <div><p className="m-0 mb-3 text-ink">With Homebrew</p><CopyLine text={BREW} /></div>
         <div><p className="m-0 mb-3 text-ink">Release binaries</p>Linux, macOS and Windows on amd64 and arm64, from the <a href={`${GH}/releases`} className="text-ink underline decoration-blue underline-offset-4 hover:text-blue">Releases page</a>.</div>
-        <div><p className="m-0 mb-3 text-ink">From source</p><code className="font-mono text-ink">make web build</code>, with Go, and Node 22.18 or later for the web app.</div>
+        <div><p className="m-0 mb-3 text-ink">From source</p><code className="font-mono text-ink">make web build</code>, with Go.</div>
       </div>
     </section>
   )

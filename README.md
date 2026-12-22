@@ -8,6 +8,10 @@ npm run dev        # http://localhost:3100
 npm run build      # static files in out/
 ```
 
+For the public site, build with its address: `SITE_URL=https://example.com npm run build`. The canonical address, the
+preview picture of shared links and the sitemap need it, and are left out without it. The picture is `public/img/preview.png`
+(1200 × 630): the top of the page at that size, without the phone.
+
 ## Clips
 
 `public/video/*.mp4` are recordings of the real web UI against the docs demo databases, with posters beside them.
