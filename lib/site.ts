@@ -28,4 +28,4 @@ export const ENGINES: { name: string; slug?: string; mark?: string; body: string
 
 export const GH = 'https://github.com/manydb/engine'
 export const DOCS = 'https://manydb.github.io/docs/'
-export const BREW = 'brew install --HEAD outofmemry/tap/manydb'
+export const BREW = 'brew install --HEAD manydb/tap/manydb'
