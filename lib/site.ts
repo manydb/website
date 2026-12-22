@@ -27,5 +27,10 @@ export const ENGINES: { name: string; slug?: string; mark?: string; body: string
 ]
 
 export const GH = 'https://github.com/manydb/engine'
-export const DOCS = 'https://manydb.github.io/docs/'
-export const BREW = 'brew install --HEAD manydb/tap/manydb'
+// The pages on GitHub: https://manydb.github.io/docs/ is not published yet. Switch both when it is.
+export const DOCS = 'https://github.com/manydb/docs/tree/main/content/docs'
+export const MCP_DOCS = 'https://github.com/manydb/docs/blob/main/content/docs/automation/mcp-server.md'
+export const BREW = 'brew install manydb/tap/manydb'
+// Where this page is served, for the canonical address, the preview picture and the sitemap. Set it when building
+// for a host: SITE_URL=https://example.com npm run build. Without it those three are left out.
+export const SITE = process.env.SITE_URL?.replace(/\/+$/, '')

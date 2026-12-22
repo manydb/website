@@ -147,6 +147,78 @@ export const Assistant = ({ className }: P) => (
   </Icon>
 )
 
+/** A row in a table with an arrow bending back over it. */
+export const Undo = ({ className }: P) => (
+  <Icon className={className}>
+    <path d="M7.5 27.5h41v13a5 5 0 0 1-5 5h-31a5 5 0 0 1-5-5ZM7.5 36.5h41" />
+    <rect className="ic-h-fade" x={12} y={30} width={14} height={4} rx={2} fill={G} stroke="none" />
+    <path className="ic-h-nudge" d="M40 20.5c0-5-3.5-8.5-9-8.5H17M22 7l-5 5 5 5" stroke={G} strokeWidth={2} />
+  </Icon>
+)
+
+/** A key, whose bow is filled. */
+export const Keychain = ({ className }: P) => (
+  <Icon className={className}>
+    <circle className="ic-h-pop" cx={17.5} cy={28} r={5} fill={G} stroke="none" />
+    <circle cx={17.5} cy={28} r={10.5} />
+    <path d="M28 28h21.5v7M41.5 28v5" />
+  </Icon>
+)
+
+/** A calendar with one day picked out. */
+export const Schedule = ({ className }: P) => (
+  <Icon className={className}>
+    <rect x={8.5} y={11.5} width={39} height={35} rx={5} />
+    <path d="M8.5 20.5h39M18 7.5v8M38 7.5v8M15.5 28h5M25.5 28h5M35.5 28h5M15.5 37.5h5M35.5 37.5h5" />
+    <rect className="ic-h-pop" x={24} y={33.5} width={8} height={8} rx={2.2} fill={G} stroke="none" />
+  </Icon>
+)
+
+/** A folder with a line from it to two people. */
+export const Sharing = ({ className }: P) => (
+  <Icon className={className}>
+    <path d="M6.5 36V13.5a4 4 0 0 1 4-4h8l4.5 5H38a4 4 0 0 1 4 4v3M6.5 36a4 4 0 0 0 4 4H22" />
+    <path className="ic-h-flow" d="M33 38h8M29.5 33.5 41 29" stroke={G} strokeWidth={2} />
+    <circle cx={28} cy={38} r={5} fill={G} /><circle cx={45.5} cy={27.5} r={4.5} /><circle cx={45.5} cy={40.5} r={4.5} />
+  </Icon>
+)
+
+/** Two scripts, one going up and one going down. */
+export const Migrations = ({ className }: P) => (
+  <Icon className={className}>
+    <path d="M8.5 12a4 4 0 0 1 4-4H20l5 5v31a4 4 0 0 1-4 4h-8.5a4 4 0 0 1-4-4ZM31 12a4 4 0 0 1 4-4h7.5l5 5v31a4 4 0 0 1-4 4H35a4 4 0 0 1-4-4Z" />
+    <path className="ic-h-drop" d="M16.8 36V22M12.3 26.5l4.5-4.5 4.5 4.5M39.3 22v14M34.8 31.5l4.5 4.5 4.5-4.5" stroke={G} strokeWidth={2} />
+  </Icon>
+)
+
+/** A page with text, a chart and a query block. */
+export const Notebooks = ({ className }: P) => (
+  <Icon className={className}>
+    <rect x={10.5} y={6.5} width={35} height={43} rx={5} />
+    <path d="M17.5 14.5h21M17.5 20.5h13M17.5 42.5h21" />
+    <g className="ic-h-pop"><rect x={18.5} y={31} width={5} height={7} rx={1.4} fill={G} stroke="none" /><rect x={25.5} y={26} width={5} height={12} rx={1.4} fill={G} stroke="none" /><rect x={32.5} y={29} width={5} height={9} rx={1.4} fill={G} stroke="none" /></g>
+  </Icon>
+)
+
+/** A table whose middle column shows dots instead of values. */
+export const Masking = ({ className }: P) => (
+  <Icon className={className}>
+    <rect x={7.5} y={11.5} width={41} height={33} rx={5} />
+    <path d="M7.5 19.5h41M11.5 27.5h5M11.5 36.5h5M41 27.5h4M41 36.5h4" />
+    <rect className="ic-h-fade" x={20.5} y={23.5} width={16.5} height={8} rx={4} fill={G} stroke="none" /><rect className="ic-h-fade" x={20.5} y={32.5} width={16.5} height={8} rx={4} fill={G} stroke="none" />
+    <path d="M25 27.5h.01M28.8 27.5h.01M32.6 27.5h.01M25 36.5h.01M28.8 36.5h.01M32.6 36.5h.01" stroke="var(--color-page)" strokeWidth={2.4} />
+  </Icon>
+)
+
+/** A list with a check at each line. */
+export const AuditLog = ({ className }: P) => (
+  <Icon className={className}>
+    <path d="M42.5 27V12a4 4 0 0 0-4-4h-25a4 4 0 0 0-4 4v32a4 4 0 0 0 4 4H27M17 17.5h18M17 25.5h12M17 33.5h8" />
+    <circle className="ic-h-pop" cx={39} cy={39.5} r={9} fill={G} stroke="none" />
+    <path d="m35 39.8 3 3 5.2-6" stroke="var(--color-page)" strokeWidth={2.2} />
+  </Icon>
+)
+
 // Interface glyphs, 24 × 24.
 function Glyph({ children, className, width = 2 }: { children: ReactNode; className: string; width?: number }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={width} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">{children}</svg>
