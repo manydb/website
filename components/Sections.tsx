@@ -57,7 +57,7 @@ export function Hero() {
 
       <div className={`${PANEL} wallpaper relative animate-drift max-lg:aspect-[4/3.4]`}>
         <Window className="absolute left-[8%] top-[13%] w-[150%] animate-rise [animation-delay:.15s]">
-          <Clip eager src={`/video/browse.mp4?v=${CLIPS_V}`} poster={`/video/browse.webp?v=${CLIPS_V}`} label="The web UI: opening the customers table, jumping to orders with Open anything, and filtering on paid" className="aspect-[1440/816]" button="bottom-3 left-3" />
+          <Clip src={`/video/browse.mp4?v=${CLIPS_V}`} poster={`/video/browse.webp?v=${CLIPS_V}`} label="The web UI: opening the customers table, jumping to orders with Open anything, and filtering on paid" className="aspect-[1440/816]" button="bottom-3 left-3" />
         </Window>
         <div className="absolute bottom-[5%] left-1/2 flex -translate-x-1/2 max-sm:hidden items-center gap-2.5 whitespace-nowrap rounded-[18px] bg-black/35 px-4 py-2.5 font-mono text-[13.5px] shadow-[0_10px_30px_-10px_rgba(0,0,0,.6),inset_0_0_0_1px_rgba(255,255,255,.14)] backdrop-blur-xl">
           <span className="text-ink-2">$</span> manydb --frontend<i className="h-4 w-2 animate-blink bg-blue" />
@@ -157,7 +157,7 @@ export function Agents() {
             </li>
           ))}
         </ul>
-        <p className="m-0 mt-8 max-w-[46ch] text-[16px] text-moon-2">Each client gets a named token scoped to read-only, read-write or full access, limited to the connections you list.</p>
+        <p className="m-0 mt-8 max-w-[46ch] text-[16px] text-moon-2">By default, a client on stdio can read every connection you saved, and its writes are refused. Serve MCP over HTTP to give each client a named token: read-only, read-write or full access, to the connections you list.</p>
         <div className="mt-6 flex flex-wrap gap-2"><Pill onDark href={MCP_DOCS}>MCP docs <ArrowOut /></Pill><Pill onDark href={GH}>Source <ArrowOut /></Pill></div>
       </div>
       <div className="relative min-h-[360px] rounded-[16px] bg-[radial-gradient(rgba(255,255,255,.09)_1px,transparent_1px)] [background-size:18px_18px] lg:p-10">
@@ -197,7 +197,7 @@ export function Pair() {
           <img src="/img/web-automation-mcp-approval.webp" width={1800} height={1125} loading="lazy" alt="The web UI asking whether to allow a write that an AI client sent over MCP." className="block h-auto w-full" />
         </Window>
         <div className="mt-[clamp(32px,5vw,72px)]">
-          <Lead title="Keep the last word.">A write from an AI client can stop and wait for you to approve it, in whichever UI you have open. Every call is in the activity log.</Lead>
+          <Lead title="Keep the last word.">Over HTTP, a write from an AI client waits until you approve it, in the browser or the terminal, whichever serves MCP. Every call is in the activity log there.</Lead>
         </div>
       </div>
     </div>
@@ -291,7 +291,7 @@ const FEATS = [
   [Notebooks, 'Notebooks', 'Text, queries and results on one page.'],
   [Schedule, 'Scheduled queries', 'Run them on a timer, and get an alert.'],
   [Assistant, 'AI assistant', 'Writes SQL blocks you can run.'],
-  [Plugins, 'Plugins', 'Add your own, in JavaScript or SQL.'],
+  [Plugins, 'Plugins', 'Add your own: a JavaScript file or any program.'],
   [Sharing, 'Shared folders', 'Share saved queries and boards with a team.'],
   [Keychain, 'Keychain', 'Keep passwords in the system keychain.'],
   [AuditLog, 'Audit log', 'A record of every statement that was sent.'],
