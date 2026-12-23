@@ -57,7 +57,7 @@ export function Hero() {
 
       <div className={`${PANEL} wallpaper relative animate-drift max-lg:aspect-[4/3.4]`}>
         <Window className="absolute left-[8%] top-[13%] w-[150%] animate-rise [animation-delay:.15s]">
-          <Clip eager src={`/video/browse.mp4?v=${CLIPS_V}`} poster={`/video/browse.webp?v=${CLIPS_V}`} label="The web UI: opening the customers table, jumping to orders with Open anything, and filtering on paid" className="aspect-[1440/816]" button="bottom-3 left-3" />
+          <Clip src={`/video/browse.mp4?v=${CLIPS_V}`} poster={`/video/browse.webp?v=${CLIPS_V}`} label="The web UI: opening the customers table, jumping to orders with Open anything, and filtering on paid" className="aspect-[1440/816]" button="bottom-3 left-3" />
         </Window>
         <div className="absolute bottom-[5%] left-1/2 flex -translate-x-1/2 max-sm:hidden items-center gap-2.5 whitespace-nowrap rounded-[18px] bg-black/35 px-4 py-2.5 font-mono text-[13.5px] shadow-[0_10px_30px_-10px_rgba(0,0,0,.6),inset_0_0_0_1px_rgba(255,255,255,.14)] backdrop-blur-xl">
           <span className="text-ink-2">$</span> manydb --frontend<i className="h-4 w-2 animate-blink bg-blue" />

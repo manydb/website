@@ -71,7 +71,8 @@ export function Window({ url = '127.0.0.1:7788', children, className = '' }: { u
 }
 
 // Plays while at least a quarter of it is visible; the button pauses it for good. Reduced motion: poster only, until asked.
-export function Clip({ src, poster, label, className = '', videoClass = '', eager, button = 'bottom-4 right-4' }: { src: string; poster: string; label: string; className?: string; videoClass?: string; eager?: boolean; button?: string }) {
+// preload none: nothing is fetched until play(), and the poster covers the wait.
+export function Clip({ src, poster, label, className = '', videoClass = '', button = 'bottom-4 right-4' }: { src: string; poster: string; label: string; className?: string; videoClass?: string; button?: string }) {
   const v = useRef<HTMLVideoElement>(null)
   const chose = useRef<boolean | null>(null)
   const [playing, setPlaying] = useState(false)
@@ -89,7 +90,7 @@ export function Clip({ src, poster, label, className = '', videoClass = '', eage
   return (
     <div className={`relative ${className}`}>
       <video
-        ref={v} src={src} poster={poster} muted loop playsInline preload={eager ? 'auto' : 'metadata'} aria-label={label}
+        ref={v} src={src} poster={poster} muted loop playsInline preload="none" aria-label={label}
         onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
         className={`block size-full object-cover ${videoClass}`}
       />
