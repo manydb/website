@@ -5,9 +5,9 @@ import fs from 'node:fs'
 const require = createRequire(new URL('../../docs/tools/package.json', import.meta.url))
 const { chromium } = require('playwright')
 const [out, only] = process.argv.slice(2)
-const BASE = 'http://127.0.0.1:7797/#token=devtoken'
-const b = await chromium.launch({ executablePath: '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser' })
-const W = 1440, H = 900
+const BASE = `http://127.0.0.1:${process.env.MANYDB_WEB_PORT || 7797}/#token=devtoken`
+const b = await chromium.launch()
+const W = 1440, H = 816
 const wait = (ms) => new Promise((r) => setTimeout(r, ms))
 const keys = async (p, list, gap = 170) => { for (const k of list) { await p.keyboard.press(k); await wait(gap) } }
 const type = (p, s, delay = 55) => p.keyboard.type(s, { delay })

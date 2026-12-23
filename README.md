@@ -28,7 +28,7 @@ website/scripts/record.sh                           # or: website/scripts/record
 `record.sh` needs `ffmpeg` and `cwebp` on the PATH. The flows themselves are in `scripts/record-web.mjs` and
 `scripts/record-phone.mjs`.
 
-`public/img/feature-*.webp` are cuts of the web UI of manydb 0.2.1 on the docs' shop database, at twice the size they are
+`public/img/feature-*.webp` are cuts of the web UI of manydb 0.2.2 on the docs' shop database, at twice the size they are
 shown at.
 
 Engine logos in `public/logos` are from [Simple Icons](https://simpleicons.org) (CC0), except Greenplum and Vertica, which
