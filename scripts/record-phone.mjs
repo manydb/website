@@ -1,15 +1,15 @@
-// The phone clip. Playwright's video recorder crops narrow viewports in Brave, so this takes 2x screenshots in a loop
+// The phone clip. This takes 2x screenshots in a loop
 // and writes an ffmpeg concat list with each frame's real duration.   node scripts/record-phone.mjs <outdir>
 import { createRequire } from 'module'
 import fs from 'node:fs'
 const require = createRequire(new URL('../../docs/tools/package.json', import.meta.url))
 const { chromium } = require('playwright')
-const b = await chromium.launch({ executablePath: '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser' })
+const b = await chromium.launch()
 const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true })
 const p = await ctx.newPage()
 const out = process.argv[2]
 const wait = (ms) => new Promise((r) => setTimeout(r, ms))
-await p.goto('http://127.0.0.1:7797/#token=devtoken'); await wait(1400)
+await p.goto(`http://127.0.0.1:${process.env.MANYDB_WEB_PORT || 7797}/#token=devtoken`); await wait(1400)
 fs.rmSync(`${out}/pf`, { recursive: true, force: true }); fs.mkdirSync(`${out}/pf`)
 let on = true, n = 0; const times = []
 const loop = (async () => { while (on) { const t = Date.now(); await p.screenshot({ path: `${out}/pf/${String(n).padStart(4, '0')}.jpg`, type: 'jpeg', quality: 90 }); times.push(t); n++ } })()

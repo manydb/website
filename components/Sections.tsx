@@ -10,7 +10,7 @@ import { Clip, CopyLine, EngineMark, Feature, Lead, Pill, Window } from './ui'
 
 const PAD = 'p-[clamp(28px,4.5vw,64px)]'
 // Bump after re-recording, so browsers that kept the old clips fetch the new ones.
-const CLIPS_V = 2
+const CLIPS_V = 3
 const PANEL = 'overflow-hidden rounded-[20px] ring-1 ring-white/[.06]'
 
 export function Nav() {
@@ -183,7 +183,7 @@ export function Pair() {
           <Clip src={`/video/prod.mp4?v=${CLIPS_V}`} poster={`/video/prod.webp?v=${CLIPS_V}`} label="The web UI: picking a production connection turns the app red, and it is marked read only" className="aspect-[1440/816]" />
         </Window>
         <div className="mt-[clamp(32px,5vw,72px)]">
-          <Lead title="Colour every connection.">Production turns red: the badge, the active tab, the selected row and the focus ring. A read-only connection says so in the top bar.</Lead>
+          <Lead title="Colour every connection.">Production turns red: the badge, the active tab, the selected row and the focus ring. A read-only connection says so under its name.</Lead>
           <ul className="m-0 mt-7 flex list-none flex-wrap gap-2 p-0">
             {[['Local', 'bg-blue'], ['Staging', 'bg-purple'], ['Production', 'bg-red']].map(([n, c]) => (
               <li key={n} className="flex items-center gap-2 rounded-full bg-white/7 px-4 py-1.5 text-[15px]"><i className={`size-2 rounded-full ${c}`} />{n}</li>
@@ -303,7 +303,7 @@ export function Features() {
       <h2 id="more" className="sr-only">More features</h2>
       <ul className="m-0 grid list-none gap-1.5 p-0 sm:grid-cols-2 lg:grid-cols-[7fr_5fr] lg:grid-rows-2">
         <Shot className="min-h-[400px] sm:col-span-2 lg:col-span-1 lg:row-span-2 lg:min-h-[600px]" title="ER diagram" text="Drawn from your foreign keys." img="feature-diagram" w={860} h={570} alt="The ER diagram of a shop database: order_items, payments and reviews point to orders and products, and those to customers and categories." />
-        <Shot title="Metrics boards" text="Your queries as numbers, tables and charts." img="feature-board" w={856} h={215} alt="A metrics board with a bar chart of revenue by country and a line chart of sales per day." />
+        <Shot title="Metrics boards" text="Your queries as numbers, tables and charts." img="feature-board" w={856} h={300} alt="A metrics board with a bar chart of revenue by country and a line chart of sales per day." />
         <Shot title="Column masking" text="Hide emails and tokens in every result." img="feature-masking" w={760} h={380} alt="The customers table with dots in place of every email and full name." />
       </ul>
       <div className={`${PANEL} bg-tile ${PAD}`}>
