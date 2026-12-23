@@ -120,16 +120,6 @@ export const Diff = ({ className }: P) => (
   </Icon>
 )
 
-/** Three tables and the keys between them, which flow on hover. */
-export const ErDiagram = ({ className }: P) => (
-  <Icon className={className}>
-    <rect x={5.5} y={7.5} width={18} height={14} rx={3.5} /><path d="M5.5 13h18" />
-    <rect x={32.5} y={7.5} width={18} height={14} rx={3.5} /><path d="M32.5 13h18" />
-    <rect x={19} y={34.5} width={18} height={14} rx={3.5} /><path d="M19 40h18" />
-    <path className="ic-h-flow" d="M23.5 15h9M14.5 21.5V28H28v6.5" stroke={G} strokeWidth={2} />
-  </Icon>
-)
-
 /** A frame open on one side with a block plugged into it, which is pulled and plugged back on hover. */
 export const Plugins = ({ className }: P) => (
   <Icon className={className}>
@@ -197,16 +187,6 @@ export const Notebooks = ({ className }: P) => (
     <rect x={10.5} y={6.5} width={35} height={43} rx={5} />
     <path d="M17.5 14.5h21M17.5 20.5h13M17.5 42.5h21" />
     <g className="ic-h-pop"><rect x={18.5} y={31} width={5} height={7} rx={1.4} fill={G} stroke="none" /><rect x={25.5} y={26} width={5} height={12} rx={1.4} fill={G} stroke="none" /><rect x={32.5} y={29} width={5} height={9} rx={1.4} fill={G} stroke="none" /></g>
-  </Icon>
-)
-
-/** A table whose middle column shows dots instead of values. */
-export const Masking = ({ className }: P) => (
-  <Icon className={className}>
-    <rect x={7.5} y={11.5} width={41} height={33} rx={5} />
-    <path d="M7.5 19.5h41M11.5 27.5h5M11.5 36.5h5M41 27.5h4M41 36.5h4" />
-    <rect className="ic-h-fade" x={20.5} y={23.5} width={16.5} height={8} rx={4} fill={G} stroke="none" /><rect className="ic-h-fade" x={20.5} y={32.5} width={16.5} height={8} rx={4} fill={G} stroke="none" />
-    <path d="M25 27.5h.01M28.8 27.5h.01M32.6 27.5h.01M25 36.5h.01M28.8 36.5h.01M32.6 36.5h.01" stroke="var(--color-page)" strokeWidth={2.4} />
   </Icon>
 )
 

@@ -2,11 +2,11 @@
 // The landing page: rounded panels on a dark page. Every moving picture is a recording of the real web UI
 // against the docs demo databases (see website/README.md); the terminal UI appears once, near the end.
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import { ArrowOut, Assistant, AuditLog, Chevron, Diff, Documents, DownloadGlyph, ErDiagram, Filters, History, ImportExport, Keychain, Masking, Migrations, Notebooks, PasteUrl, Plugins, PreviewSql, SafeMode, Schedule, Sharing, Structure, Undo } from './icons'
-import { BREW, DOCS, ENGINES, GH, MCP_DOCS } from '@/lib/site'
-import { Capsules } from './Capsules'
+import { ArrowOut, Assistant, AuditLog, Chevron, Diff, Documents, DownloadGlyph, Filters, History, ImportExport, Keychain, Migrations, Notebooks, PasteUrl, PauseGlyph, PlayGlyph, Plugins, PreviewSql, SafeMode, Schedule, Sharing, Structure, Undo } from './icons'
+import { BREW, DOCS, ENGINES, GH, MCP_DOCS, type Engine } from '@/lib/site'
+import { Dots } from './Dots'
 import { Brand } from './logo'
-import { Clip, CopyLine, EngineLogo, Feature, Lead, Pill, Window } from './ui'
+import { Clip, CopyLine, EngineMark, Feature, Lead, Pill, Window } from './ui'
 
 const PAD = 'p-[clamp(28px,4.5vw,64px)]'
 // Bump after re-recording, so browsers that kept the old clips fetch the new ones.
@@ -49,7 +49,7 @@ export function Hero() {
         <div aria-hidden="true" className="mt-10 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]">
           <div className="flex w-max animate-marquee">
             {[...ENGINES, ...ENGINES].map((e, i) => (
-              <span key={i} className="flex items-center gap-2 pr-7 text-[14px] text-ink-2">{e.slug ? <EngineLogo slug={e.slug} color={e.color} className="size-[18px]" /> : <span className="grid h-[18px] min-w-[18px] place-items-center rounded-[4px] px-[3px] text-[9px] font-bold leading-none text-page" style={{ background: e.color }}>{e.mark}</span>}{e.name}</span>
+              <span key={i} className="flex items-center gap-2 pr-7 text-[14px] text-ink-2"><EngineMark engine={e} />{e.name}</span>
             ))}
           </div>
         </div>
@@ -204,16 +204,60 @@ export function Pair() {
   )
 }
 
-// The engines spill across the card the way Rex's capsules do: a field of glass capsules over the top and the right,
-// running off the edges and overlapping, with the copy in the open corner at the bottom left. On a phone
-// or a tablet the field sits above the copy.
+// One grid of dots that shows the logo of the picked engine, over the URL that opens it. It steps through the engines
+// while it is on screen, until someone picks one or pauses it.
 export function Engines() {
+  const [i, setI] = useState(0)
+  const [auto, setAuto] = useState(true)
+  const [seen, setSeen] = useState(false)
+  const on = useRef(false)
+  const held = useRef(false) // the pointer or the focus is on the URL: it must not change while someone copies it
+  const box = useRef<HTMLElement>(null)
+  const picked = useRef<HTMLLabelElement>(null)
+  useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) setAuto(false)
+    const io = new IntersectionObserver(([e]) => { on.current = e.isIntersecting; if (e.isIntersecting) setSeen(true) }, { threshold: 0.3 })
+    io.observe(box.current!)
+    return () => io.disconnect()
+  }, [])
+  const step = () => setI((n) => (n + 1) % ENGINES.length)
+  useEffect(() => {
+    if (!auto) return
+    const t = setInterval(() => { if (on.current && !held.current && !document.hidden) step() }, 3000)
+    return () => clearInterval(t)
+  }, [auto])
+  const pill = (e: Engine, n: number) => (
+    <label
+      key={e.name} ref={n === i ? picked : null} style={{ '--c': e.color } as CSSProperties}
+      className={`flex cursor-pointer items-center gap-2 rounded-full px-3 py-1.5 text-[15px] transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-blue ${n === i ? 'bg-[color-mix(in_srgb,var(--c)_24%,transparent)] text-moon' : 'bg-white/7 text-moon-2 hover:bg-white/12 hover:text-moon'}`}
+    >
+      <input type="radio" name="engine" className="sr-only" checked={n === i} onChange={() => { setAuto(false); setI(n) }} />
+      <EngineMark engine={e} />{e.name}
+    </label>
+  )
   return (
-    <section className={`${PANEL} relative glow text-moon lg:flex lg:min-h-[clamp(860px,62vw,940px)] lg:items-end`}>
-      <Capsules />
-      <div className={`relative z-10 ${PAD} lg:max-w-[min(640px,45%)] max-lg:pt-4`}>
-        <Lead dark title="Twenty-five engines, one grid.">Relational, analytical, document, key-value and time-series databases, on your machine or in the cloud. Redshift, Greenplum and Vertica connect through the PostgreSQL driver, SingleStore through MySQL’s.</Lead>
-        <div className="mt-14 grid gap-10 sm:grid-cols-2">
+    <section ref={box} className={`${PANEL} glow text-moon lg:grid lg:grid-cols-2 lg:grid-rows-[auto_1fr]`}>
+      <div className={`${PAD} pb-0! lg:max-w-[720px]`}>
+        <Lead dark title="Twenty-five engines, one grid.">Relational, analytical, document, key-value and time-series databases, on your machine or in the cloud.</Lead>
+      </div>
+      <div className={`${PAD} flex h-[clamp(420px,84vw,600px)] flex-col items-center pt-0! max-lg:pb-0! lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-auto`}>
+        <div className="relative -mx-[clamp(28px,4.5vw,64px)] min-h-0 flex-1 self-stretch"><Dots engine={seen ? ENGINES[i] : undefined} from={picked} className="absolute inset-0 size-full" /></div>
+        <div className="flex w-full max-w-[600px] gap-1.5">
+          <div aria-live={auto ? 'off' : 'polite'} onMouseEnter={() => { held.current = true }} onMouseLeave={() => { held.current = false }} onFocus={() => { held.current = true }} onBlur={() => { held.current = false }} className="min-w-0 flex-1"><CopyLine dark prompt="" text={ENGINES[i].url} /></div>
+          <button type="button" onClick={() => { if (!auto) step(); setAuto(!auto) }} aria-label={`${auto ? 'Pause' : 'Play'}: stepping through the engines`} className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full bg-black/30 text-moon transition-colors hover:bg-white/10">
+            {auto ? <PauseGlyph /> : <PlayGlyph className="size-3.5 translate-x-px" />}
+          </button>
+        </div>
+      </div>
+      <div className={`${PAD} flex flex-col justify-between gap-[clamp(40px,4.5vw,64px)] max-lg:pt-6! lg:col-start-1 lg:pt-10!`}>
+        <fieldset className="m-0 min-w-0 border-0 p-0">
+          <legend className="sr-only">Engine</legend>
+          <div className="flex flex-wrap gap-2">
+            {ENGINES.slice(0, -2).map(pill)}
+            <div className="flex gap-2">{ENGINES.slice(-2).map((e, n) => pill(e, ENGINES.length - 2 + n))}</div>{/* wrap together: no engine alone on a line */}
+          </div>
+        </fieldset>
+        <div className="grid gap-10 sm:grid-cols-2">
           <Feature dark icon={<PasteUrl />} title="Paste a URL">Paste a connection URL and you are in. SSH tunnels and TLS are there when you need them.</Feature>
           <Feature dark icon={<Documents />} title="Documents too">MongoDB, Redis, DynamoDB and Elasticsearch add Json and Tree views beside the grid.</Feature>
         </div>
@@ -222,37 +266,58 @@ export function Engines() {
   )
 }
 
+// A feature with a cut of its real screen, which runs off the right and the bottom of its card.
+function Shot({ title, text, img, w, h, alt, className = '' }: { title: string; text: string; img: string; w: number; h: number; alt: string; className?: string }) {
+  return (
+    <li className={`${PANEL} flex flex-col bg-tile pl-[clamp(24px,2.7vw,38px)] pt-[clamp(24px,2.7vw,38px)] ${className}`}>
+      <h3 className="m-0 pr-6 text-[19px] font-medium">{title}</h3>
+      <p className="m-0 mt-1 pr-6 text-[17px] leading-[1.45] text-ink-2">{text}</p>
+      <div className="relative mt-6 min-h-[190px] flex-1 overflow-hidden rounded-tl-[12px] border-l border-t border-white/10">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`/img/${img}.webp`} width={w} height={h} loading="lazy" alt={alt} className="absolute left-0 top-0 min-w-full max-w-none" />
+      </div>
+    </li>
+  )
+}
+
 const FEATS = [
   [Filters, 'Filters and quick look', 'Filter, sort and find in any grid.'],
   [Structure, 'Structure editor', 'Change columns and indexes, with a SQL preview.'],
   [ImportExport, 'Import and export', 'Move data in and out, back up and restore.'],
-  [History, 'History', 'Saved queries, history and metrics boards.'],
+  [History, 'History', 'Every query you ran, and the ones you saved.'],
   [Diff, 'Diff', 'Compare two schemas, or the data in two tables.'],
-  [ErDiagram, 'ER diagram', 'Drawn from your foreign keys.'],
-  [Plugins, 'Plugins', 'Add your own, in JavaScript or SQL.'],
-  [Assistant, 'AI assistant', 'Writes SQL blocks you can run.'],
-  [Undo, 'Undo a commit', 'Take back edits you have already sent.'],
-  [Keychain, 'Keychain', 'Keep passwords in the system keychain.'],
-  [Schedule, 'Scheduled queries', 'Run them on a timer, and get an alert.'],
-  [Sharing, 'Shared folders', 'Share saved queries and boards with a team.'],
   [Migrations, 'Migration files', 'Save a schema diff as up and down scripts.'],
+  [Undo, 'Undo a commit', 'Take back edits you have already sent.'],
   [Notebooks, 'Notebooks', 'Text, queries and results on one page.'],
-  [Masking, 'Column masking', 'Hide emails and tokens in every result.'],
+  [Schedule, 'Scheduled queries', 'Run them on a timer, and get an alert.'],
+  [Assistant, 'AI assistant', 'Writes SQL blocks you can run.'],
+  [Plugins, 'Plugins', 'Add your own, in JavaScript or SQL.'],
+  [Sharing, 'Shared folders', 'Share saved queries and boards with a team.'],
+  [Keychain, 'Keychain', 'Keep passwords in the system keychain.'],
   [AuditLog, 'Audit log', 'A record of every statement that was sent.'],
 ] as const
 
 export function Features() {
   return (
-    <section className={`${PANEL} bg-tile ${PAD} lg:py-24`} aria-label="More features">
-      <ul className="m-0 grid list-none grid-cols-2 gap-x-6 gap-y-12 p-0 lg:grid-cols-4 lg:gap-x-8 lg:gap-y-16">
-        {FEATS.map(([Icon, t, d], n) => (
-          <li key={t} className="group text-center" style={{ '--i': n } as CSSProperties}>
-            <Icon className="mx-auto size-16" />
-            <h3 className="m-0 mt-4 text-[19px] font-medium">{t}</h3>
-            <p className="m-0 mx-auto mt-1 max-w-[22ch] text-[17px] leading-[1.45] text-ink-2">{d}</p>
-          </li>
-        ))}
+    <section aria-labelledby="more" className="grid gap-1.5">
+      <h2 id="more" className="sr-only">More features</h2>
+      <ul className="m-0 grid list-none gap-1.5 p-0 sm:grid-cols-2 lg:grid-cols-[7fr_5fr] lg:grid-rows-2">
+        <Shot className="min-h-[400px] sm:col-span-2 lg:col-span-1 lg:row-span-2 lg:min-h-[600px]" title="ER diagram" text="Drawn from your foreign keys." img="feature-diagram" w={860} h={570} alt="The ER diagram of a shop database: order_items, payments and reviews point to orders and products, and those to customers and categories." />
+        <Shot title="Metrics boards" text="Your queries as numbers, tables and charts." img="feature-board" w={856} h={215} alt="A metrics board with a bar chart of revenue by country and a line chart of sales per day." />
+        <Shot title="Column masking" text="Hide emails and tokens in every result." img="feature-masking" w={760} h={380} alt="The customers table with dots in place of every email and full name." />
       </ul>
+      <div className={`${PANEL} bg-tile ${PAD}`}>
+        <ul className="m-0 grid list-none grid-cols-2 gap-x-6 gap-y-9 p-0 sm:grid-cols-3 sm:gap-x-8 xl:grid-cols-5 xl:gap-y-12">
+          {FEATS.map(([Icon, t, d]) => (
+            <li key={t} className="group">
+              <Icon className="size-9" />
+              <h3 className="m-0 mt-3 text-[16px] font-medium">{t}</h3>
+              <p className="m-0 mt-0.5 max-w-[28ch] text-[15px] leading-[1.45] text-ink-2">{d}</p>
+            </li>
+          ))}
+          <li className="self-end max-sm:col-span-2"><Pill href={DOCS}>All of it in the docs <ArrowOut /></Pill></li>
+        </ul>
+      </div>
     </section>
   )
 }

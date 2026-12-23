@@ -20,14 +20,12 @@
   --font-mono: var(--font-geist-mono), ui-monospace, 'SF Mono', Menlo, monospace;
 
   --animate-drift: drift 22s ease-in-out infinite alternate;
-  --animate-float: float 7s ease-in-out infinite;
   --animate-marquee: marquee 28s linear infinite;
   --animate-blink: blink 1.06s steps(1) infinite;
   --animate-rise: rise .5s cubic-bezier(.2, .7, .2, 1) both;
 }
 
 @keyframes drift { from { background-position: 0% 30% } to { background-position: 100% 70% } }
-@keyframes float { 0%, 100% { translate: 0 0 } 50% { translate: 0 -14px } }
 @keyframes marquee { to { transform: translateX(-50%) } }
 @keyframes blink { 50% { opacity: 0 } }
 @keyframes rise { from { opacity: 0; transform: translateY(6px) } }
@@ -77,78 +75,29 @@
 
 .ic-h-drop, .ic-h-pop, .ic-h-plug { transform-box: fill-box; transform-origin: center; }
 .ic-h-spin { transform-origin: 28px 28px; }
-/* Each grid icon acts its feature out every few seconds, staggered by --i (its place in the grid), and at once on hover. */
-.ic-h-drop, .ic-h-slide, .ic-h-nudge, .ic-h-spin, .ic-h-fade, .ic-h-pop, .ic-h-flow, .ic-h-plug, .ic-h-blink {
-  animation-duration: 4.8s; animation-iteration-count: infinite; animation-timing-function: cubic-bezier(.65, 0, .35, 1);
-  animation-delay: calc(var(--i, 0) * .6s);
+.ic-h-flow { stroke-dasharray: 3 3; }
+/* A list icon acts its feature out while the pointer is on its item. It starts past the pause its loop begins with. */
+@media (hover: hover) {
+  .group:hover .ic-h-drop { animation: ic-h-drop 2.4s cubic-bezier(.65, 0, .35, 1) -1.4s infinite; }
+  .group:hover .ic-h-slide { animation: ic-h-slide 2.4s cubic-bezier(.65, 0, .35, 1) -.2s infinite; }
+  .group:hover .ic-h-nudge { animation: ic-h-nudge 2.4s cubic-bezier(.65, 0, .35, 1) -1.2s infinite; }
+  .group:hover .ic-h-spin { animation: ic-h-spin 2.4s cubic-bezier(.65, 0, .35, 1) -.95s infinite; }
+  .group:hover .ic-h-fade { animation: ic-h-fade 2.4s cubic-bezier(.65, 0, .35, 1) -.7s infinite; }
+  .group:hover .ic-h-pop { animation: ic-h-pop 2.4s cubic-bezier(.34, 1.56, .64, 1) -.95s infinite; }
+  .group:hover .ic-h-flow { animation: ic-h-flow 2.4s linear infinite; }
+  .group:hover .ic-h-plug { animation: ic-h-plug 2.4s cubic-bezier(.65, 0, .35, 1) -.95s infinite; }
+  .group:hover .ic-h-blink { animation: blink 1.06s steps(1) -.53s infinite; }
 }
-.group:hover :is(.ic-h-drop, .ic-h-slide, .ic-h-nudge, .ic-h-spin, .ic-h-fade, .ic-h-pop, .ic-h-flow, .ic-h-plug, .ic-h-blink) { animation-delay: 0s; animation-duration: 2.4s; }
-.ic-h-drop { animation-name: ic-h-drop; }
 @keyframes ic-h-drop { 0%, 60%, 100% { transform: translateY(0) } 70% { transform: translateY(4px) } 80% { transform: translateY(0) } 88% { transform: translateY(2px) } }
-.ic-h-slide { animation-name: ic-h-slide; }
 @keyframes ic-h-slide { 0%, 10%, 100% { transform: translateX(0) } 25%, 45% { transform: translateX(13px) } 60%, 80% { transform: translateX(-14px) } 95% { transform: translateX(0) } }
-.ic-h-nudge { animation-name: ic-h-nudge; }
 @keyframes ic-h-nudge { 0%, 50%, 100% { transform: translateX(0); opacity: 1 } 62% { transform: translateX(4px); opacity: 0 } 63% { transform: translateX(-4px); opacity: 0 } 76% { transform: translateX(0); opacity: 1 } }
-.ic-h-spin { animation-name: ic-h-spin; }
 @keyframes ic-h-spin { 0%, 40% { transform: rotate(0) } 75%, 100% { transform: rotate(-360deg) } }
-.ic-h-fade { animation-name: ic-h-fade; }
 @keyframes ic-h-fade { 0%, 30%, 100% { opacity: 1 } 45%, 80% { opacity: .12 } }
-.ic-h-pop { animation-name: ic-h-pop; animation-timing-function: cubic-bezier(.34, 1.56, .64, 1); }
 @keyframes ic-h-pop { 0%, 40%, 100% { transform: scale(1) } 52% { transform: scale(1.35) } 62%, 80% { transform: scale(1.12) } }
-.ic-h-flow { animation-name: ic-h-flow; stroke-dasharray: 3 3; animation-timing-function: linear; }
 @keyframes ic-h-flow { to { stroke-dashoffset: -48 } }
-.ic-h-plug { animation-name: ic-h-plug; }
 @keyframes ic-h-plug { 0%, 40%, 100% { transform: translateX(0) } 55%, 70% { transform: translateX(7px) } 82% { transform: translateX(-1px) } 90% { transform: translateX(0) } }
-.ic-h-blink { animation-name: blink; animation-timing-function: steps(1); animation-duration: 1.06s; }
 
 /* The live logo (components/logo.tsx): the dots come in around the orbit, then the cursor appears and blinks. */
 .logo-live .logo-dot { opacity: 0; animation: logo-in .25s forwards; }
 .logo-live .logo-cursor { opacity: 0; animation: logo-in .2s 1.3s forwards, blink 1.06s steps(1) 2.2s infinite; }
 @keyframes logo-in { to { opacity: 1 } }
-
-/* Engine capsules (components/Capsules.tsx): glass tiles with a rainbow rim that slowly turns, a body tinted by
-   the engine (--c), the engine's logo lit in LED dots, and a gloss sweep now and then. --w is the capsule width. */
-@property --rim { syntax: '<angle>'; inherits: false; initial-value: 200deg; }
-@keyframes rim { to { --rim: 560deg } }
-@keyframes sweep { 0%, 78% { translate: -140% 0 } 100% { translate: 140% 0 } }
-.cap { position: relative; width: var(--w); height: calc(var(--w) * .7); transform: perspective(900px) rotateX(22deg); transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
-.cap:hover { transform: perspective(900px) rotateX(10deg) translateY(-6px) scale(1.04); }
-.cap-floor { position: absolute; inset: 30% 8% -22%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 45%, transparent), transparent); filter: blur(calc(var(--w) * .09)); }
-.cap-base, .cap-rim { position: absolute; inset: 0; border-radius: calc(var(--w) * .17); }
-.cap-base {
-  translate: 0 calc(var(--w) * .05);
-  background: linear-gradient(rgba(0, 0, 0, .35), rgba(0, 0, 0, .6)), conic-gradient(from var(--rim), #7dcfff, #7aa2f7, #bb9af7, #f7768e, #ff9e64, #e0af68, #9ece6a, #7dcfff);
-  box-shadow: 0 calc(var(--w) * .14) calc(var(--w) * .18) calc(var(--w) * -.05) rgba(0, 0, 0, .9);
-  animation: rim 14s linear infinite;
-}
-.cap-rim {
-  padding: calc(var(--w) * .014);
-  background: conic-gradient(from var(--rim), #7dcfff, #7aa2f7, #bb9af7, #f7768e, #ff9e64, #e0af68, #9ece6a, #7dcfff);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .7), 0 0 calc(var(--w) * .08) color-mix(in srgb, var(--c) 35%, transparent);
-  animation: rim 14s linear infinite;
-}
-.cap-face {
-  position: relative; display: grid; place-items: center; height: 100%; overflow: hidden;
-  border-radius: calc(var(--w) * .156);
-  background:
-    radial-gradient(circle, rgba(255, 255, 255, .16) .7px, transparent 1.2px) 0 0 / 5px 5px,
-    radial-gradient(48% 52% at 50% 46%, color-mix(in srgb, var(--c) 70%, #fff) 0%, transparent 100%),
-    linear-gradient(165deg, color-mix(in srgb, var(--c) 82%, #fff) 0%, var(--c) 38%, color-mix(in srgb, var(--c) 45%, #120c24) 100%);
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, .3),
-    inset 0 calc(var(--w) * .03) calc(var(--w) * .02) rgba(255, 255, 255, .35),
-    inset 0 calc(var(--w) * -.07) calc(var(--w) * .1) rgba(10, 6, 30, .45);
-}
-/* The glass: a curved gloss across the top, and a band of light that crosses the face now and then. */
-.cap-face::before { content: ''; position: absolute; inset: -40% -10% 52%; border-radius: 0 0 50% 50%; background: linear-gradient(rgba(255, 255, 255, .32), rgba(255, 255, 255, .04)); pointer-events: none; }
-.cap-face::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .38) 48%, transparent 60%); mix-blend-mode: overlay; animation: sweep 7s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -.9s); pointer-events: none; }
-.cap-glow { filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 calc(var(--w) * .06) rgba(255, 255, 255, .7)) drop-shadow(0 0 calc(var(--w) * .14) color-mix(in srgb, var(--c) 60%, #fff)); }
-.cap-led { display: block; width: calc(var(--w) * .38); height: calc(var(--w) * .38); background: radial-gradient(circle, #fff 1.25px, transparent 1.75px) 0 0 / 4.5px 4.5px; }
-/* the letters an engine without a logo shows, lit in the same dots */
-.cap-led-text { display: block; font: 900 calc(var(--w) * .2) / 1 var(--font-sans); letter-spacing: -.02em; color: transparent; background: radial-gradient(circle, #fff 1.1px, transparent 1.5px) 0 0 / 3.2px 3.2px; -webkit-background-clip: text; background-clip: text; }
-.cap-label, .cap-num { position: absolute; bottom: 11%; font: 600 max(7px, calc(var(--w) * .052)) / 1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 255, 255, .78); text-shadow: 0 1px 1px rgba(10, 6, 30, .45); }
-.cap-label { left: 10%; }
-.cap-num { right: 10%; color: rgba(255, 255, 255, .5); }
-.cap-shine { position: absolute; border-radius: 9px; background: linear-gradient(rgba(255, 255, 255, .95), rgba(255, 255, 255, 0)); }
-.cap-shine-l { left: 5.5%; top: 14%; width: 2.5px; height: 36%; }
-.cap-shine-r { right: 5.5%; top: 30%; width: 2px; height: 26%; opacity: .5; }

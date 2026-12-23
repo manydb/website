@@ -1,29 +1,34 @@
-// Engine logos are Simple Icons (CC0) in public/logos, drawn as masks so they take any colour. color: the logo in
-// the hero strip; body: the engine's capsule in the engines panel. mark: the letters shown in place of a logo for the
-// engines Simple Icons has none for (it dropped Microsoft's, Oracle's and Amazon's marks at their request); put a
-// logo in public/logos and give it a slug to replace them.
-export const ENGINES: { name: string; slug?: string; mark?: string; body: string; color: string }[] = [
-  { name: 'PostgreSQL', slug: 'postgresql', body: '#5f87ea', color: '#6d8fe8' },
-  { name: 'MySQL', slug: 'mysql', body: '#3fa3b6', color: '#5d97c9' },
-  { name: 'MariaDB', slug: 'mariadb', body: '#c7775a', color: '#c98a5f' },
-  { name: 'SQL Server', mark: 'SQL', body: '#c45a63', color: '#e06b72' },
-  { name: 'Oracle', mark: 'ORA', body: '#b8574f', color: '#f0584c' },
-  { name: 'SQLite', slug: 'sqlite', body: '#3f86b8', color: '#4fa3d1' },
-  { name: 'ClickHouse', slug: 'clickhouse', body: '#cfa63d', color: '#f5d63d' },
-  { name: 'CockroachDB', slug: 'cockroachlabs', body: '#7a5af0', color: '#8f6bff' },
-  { name: 'Cassandra', slug: 'apachecassandra', body: '#7d8ef0', color: '#4fb3d9' },
-  { name: 'DuckDB', slug: 'duckdb', body: '#c9b23a', color: '#fff000' },
-  { name: 'Snowflake', slug: 'snowflake', body: '#3aa3d6', color: '#29b5e8' },
-  { name: 'DynamoDB', slug: 'amazondynamodb', body: '#9a7cec', color: '#7d8cf0' },
-  { name: 'BigQuery', slug: 'googlebigquery', body: '#5b86e0', color: '#669df6' },
-  { name: 'Turso', slug: 'turso', body: '#3fb8a0', color: '#4ff8d2' },
-  { name: 'Redis', slug: 'redis', body: '#e0605c', color: '#ff5a4e' },
-  { name: 'Athena', mark: 'ATH', body: '#8a6be0', color: '#a58cf0' },
-  { name: 'Elasticsearch', slug: 'elasticsearch', body: '#3fa79a', color: '#3fbfb0' },
-  { name: 'MongoDB', slug: 'mongodb', body: '#58a957', color: '#5fbf5a' },
-  { name: 'Cloudflare D1', slug: 'cloudflare', body: '#e08a3c', color: '#f38020' },
-  { name: 'InfluxDB', slug: 'influxdb', body: '#5a78d8', color: '#22adf6' },
-  { name: 'libSQL', mark: 'lib', body: '#5d7bd6', color: '#7d9bf0' },
+// Every engine, best known first, with a URL that manydb opens. color: its logo. mark: the letters shown in place of a
+// logo for the engines Simple Icons has none for (it dropped Microsoft's, Oracle's and Amazon's marks at their request);
+// put a logo in public/logos and give it a slug to replace them. A logo file is one path, so that it can be used as a
+// mask and drawn in dots (components/Dots.tsx).
+export type Engine = { name: string; slug?: string; mark?: string; color: string; url: string }
+export const ENGINES: Engine[] = [
+  { name: 'PostgreSQL', slug: 'postgresql', color: '#6d8fe8', url: 'postgresql://user:password@localhost:5432/shop' },
+  { name: 'MySQL', slug: 'mysql', color: '#5d97c9', url: 'mysql://user:password@localhost:3306/shop' },
+  { name: 'MariaDB', slug: 'mariadb', color: '#c98a5f', url: 'mariadb://user:password@localhost:3306/shop' },
+  { name: 'SQLite', slug: 'sqlite', color: '#4fa3d1', url: 'sqlite:///path/to/shop.db' },
+  { name: 'Redis', slug: 'redis', color: '#ff5a4e', url: 'redis://user:password@localhost:6379/0' },
+  { name: 'SQL Server', mark: 'SQL', color: '#e06b72', url: 'sqlserver://user:password@localhost:1433/shop' },
+  { name: 'Oracle', mark: 'ORA', color: '#f0584c', url: 'oracle://user:password@localhost:1521/FREEPDB1' },
+  { name: 'MongoDB', slug: 'mongodb', color: '#5fbf5a', url: 'mongodb://user:password@localhost:27017/shop' },
+  { name: 'ClickHouse', slug: 'clickhouse', color: '#f5d63d', url: 'clickhouse://user:password@localhost:9000/shop' },
+  { name: 'DuckDB', slug: 'duckdb', color: '#fff000', url: 'duckdb:///path/to/shop.duckdb' },
+  { name: 'Snowflake', slug: 'snowflake', color: '#29b5e8', url: 'snowflake://USER@myorg-myaccount/ANALYTICS?warehouse=COMPUTE_WH' },
+  { name: 'BigQuery', slug: 'googlebigquery', color: '#669df6', url: 'bigquery:///my-project?dataset=analytics' },
+  { name: 'Redshift', slug: 'amazonredshift', color: '#a47cff', url: 'redshift://user:password@host:5439/shop' },
+  { name: 'Athena', mark: 'ATH', color: '#a58cf0', url: 'athena:///weblogs?region=eu-west-1&workgroup=primary' },
+  { name: 'DynamoDB', slug: 'amazondynamodb', color: '#7d8cf0', url: 'dynamodb:///?region=eu-west-1&profile=work' },
+  { name: 'Cassandra', slug: 'apachecassandra', color: '#4fb3d9', url: 'cassandra://user:password@localhost:9042/shop' },
+  { name: 'Elasticsearch', slug: 'elasticsearch', color: '#3fbfb0', url: 'elasticsearch://elastic:PASSWORD@localhost:9200' },
+  { name: 'InfluxDB', slug: 'influxdb', color: '#22adf6', url: 'influxdb://user:PASSWORD@localhost:8086/telegraf' },
+  { name: 'CockroachDB', slug: 'cockroachlabs', color: '#8f6bff', url: 'cockroachdb://user:password@localhost:26257/shop' },
+  { name: 'SingleStore', slug: 'singlestore', color: '#c77dff', url: 'singlestore://user:password@localhost:3306/shop' },
+  { name: 'Turso', slug: 'turso', color: '#4ff8d2', url: 'turso://:TOKEN@shop-myorg.turso.io' },
+  { name: 'libSQL', mark: 'lib', color: '#7d9bf0', url: 'libsql://127.0.0.1:8080' },
+  { name: 'Cloudflare D1', slug: 'cloudflare', color: '#f38020', url: 'd1://:TOKEN@ACCOUNT_ID/shop' },
+  { name: 'Greenplum', slug: 'greenplum', color: '#8fcf3c', url: 'greenplum://user:password@localhost:5432/shop' },
+  { name: 'Vertica', slug: 'vertica', color: '#9db4ff', url: 'vertica://user:password@localhost:5433/shop' },
 ]
 
 export const GH = 'https://github.com/manydb/engine'

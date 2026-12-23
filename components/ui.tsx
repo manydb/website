@@ -2,12 +2,19 @@
 // Shared pieces: the logo, engine logos, pill buttons, two-tone leads, copyable commands, window
 // frames, and Clip, a muted looping video that plays only while it is on screen.
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import type { Engine } from '@/lib/site'
 import { CheckGlyph, CopyGlyph, PauseGlyph, PlayGlyph } from './icons'
 import { useFlash } from './app'
 
 export function EngineLogo({ slug, color = 'currentColor', className = 'size-5', style }: { slug: string; color?: string; className?: string; style?: CSSProperties }) {
   const m = `url(/logos/${slug}.svg) center / contain no-repeat`
   return <span aria-hidden="true" className={`inline-block shrink-0 ${className}`} style={{ background: color, mask: m, WebkitMask: m, ...style }} />
+}
+
+// An engine's logo in its colour, or its letters where there is no logo.
+export function EngineMark({ engine: e }: { engine: Engine }) {
+  if (e.slug) return <EngineLogo slug={e.slug} color={e.color} className="size-[18px]" />
+  return <span aria-hidden="true" className="grid h-[18px] min-w-[18px] shrink-0 place-items-center rounded-[4px] px-[3px] text-[9px] font-bold leading-none text-page" style={{ background: e.color }}>{e.mark}</span>
 }
 
 export function Pill({ href, children, dark, onDark, className = '' }: { href: string; children: ReactNode; dark?: boolean; onDark?: boolean; className?: string }) {
@@ -34,7 +41,7 @@ export function Feature({ icon, title, children, dark }: { icon: ReactNode; titl
   )
 }
 
-export function CopyLine({ text, dark, className = '' }: { text: string; dark?: boolean; className?: string }) {
+export function CopyLine({ text, dark, prompt = '$ ', className = '' }: { text: string; dark?: boolean; prompt?: string; className?: string }) {
   const flash = useFlash()
   const [done, setDone] = useState(false)
   const copy = async () => {
@@ -42,7 +49,7 @@ export function CopyLine({ text, dark, className = '' }: { text: string; dark?: 
   }
   return (
     <div className={`flex max-w-full items-center gap-1 rounded-full py-1 pl-5 pr-1 font-mono text-[14px] ${dark ? 'bg-black/30 text-moon' : 'bg-white/7 text-ink'} ${className}`}>
-      <code className="min-w-0 overflow-x-auto whitespace-nowrap py-1.5 [scrollbar-width:none]"><span className={dark ? 'text-moon-2' : 'text-ink-2'}>$ </span>{text}</code>
+      <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap py-1.5 [scrollbar-width:none]"><span className={dark ? 'text-moon-2' : 'text-ink-2'}>{prompt}</span>{text}</code>
       <button type="button" onClick={copy} aria-label={`Copy ${text}`} className={`grid size-9 shrink-0 cursor-pointer place-items-center rounded-full transition-colors hover:bg-white/10`}>
         {done ? <CheckGlyph className="size-4 text-green" /> : <CopyGlyph />}
       </button>
