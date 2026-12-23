@@ -157,7 +157,7 @@ export function Agents() {
             </li>
           ))}
         </ul>
-        <p className="m-0 mt-8 max-w-[46ch] text-[16px] text-moon-2">Each client gets a named token scoped to read-only, read-write or full access, limited to the connections you list.</p>
+        <p className="m-0 mt-8 max-w-[46ch] text-[16px] text-moon-2">By default, a client on stdio can read every connection you saved, and its writes are refused. Serve MCP over HTTP to give each client a named token: read-only, read-write or full access, to the connections you list.</p>
         <div className="mt-6 flex flex-wrap gap-2"><Pill onDark href={MCP_DOCS}>MCP docs <ArrowOut /></Pill><Pill onDark href={GH}>Source <ArrowOut /></Pill></div>
       </div>
       <div className="relative min-h-[360px] rounded-[16px] bg-[radial-gradient(rgba(255,255,255,.09)_1px,transparent_1px)] [background-size:18px_18px] lg:p-10">
@@ -197,7 +197,7 @@ export function Pair() {
           <img src="/img/web-automation-mcp-approval.webp" width={1800} height={1125} loading="lazy" alt="The web UI asking whether to allow a write that an AI client sent over MCP." className="block h-auto w-full" />
         </Window>
         <div className="mt-[clamp(32px,5vw,72px)]">
-          <Lead title="Keep the last word.">A write from an AI client can stop and wait for you to approve it, in whichever UI you have open. Every call is in the activity log.</Lead>
+          <Lead title="Keep the last word.">Over HTTP, a write from an AI client waits until you approve it, in the browser or the terminal, whichever serves MCP. Every call is in the activity log there.</Lead>
         </div>
       </div>
     </div>
@@ -291,7 +291,7 @@ const FEATS = [
   [Notebooks, 'Notebooks', 'Text, queries and results on one page.'],
   [Schedule, 'Scheduled queries', 'Run them on a timer, and get an alert.'],
   [Assistant, 'AI assistant', 'Writes SQL blocks you can run.'],
-  [Plugins, 'Plugins', 'Add your own, in JavaScript or SQL.'],
+  [Plugins, 'Plugins', 'Add your own: a JavaScript file or any program.'],
   [Sharing, 'Shared folders', 'Share saved queries and boards with a team.'],
   [Keychain, 'Keychain', 'Keep passwords in the system keychain.'],
   [AuditLog, 'Audit log', 'A record of every statement that was sent.'],
