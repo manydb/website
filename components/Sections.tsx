@@ -21,7 +21,7 @@ export function Nav() {
     return () => removeEventListener('scroll', on)
   }, [])
   return (
-    <header className={`fixed inset-x-0 top-0 z-40 border-b border-white/6 bg-page/75 backdrop-blur-xl transition-transform duration-300 ${shown ? 'translate-y-0' : '-translate-y-full'}`}>
+    <header className={`fixed inset-x-0 top-0 z-40 border-b border-white/6 bg-page/75 backdrop-blur-xl transition-transform duration-300 has-focus-visible:translate-y-0 ${shown ? 'translate-y-0' : '-translate-y-full'}`}>
       <nav aria-label="Main" className="mx-auto flex h-14 items-center gap-7 px-[clamp(28px,4.5vw,70px)]">
         <a href="#top" className="flex items-center gap-2.5 text-[19px] font-medium no-underline"><Brand size={26} />manydb</a>
         <span className="flex-1" />
@@ -152,7 +152,7 @@ export function Agents() {
                 <Chevron className={`size-4 shrink-0 transition-transform duration-300 ${n === i ? 'rotate-90' : ''}`} />{x.title}
               </button>
               <div className={`grid transition-[grid-template-rows] duration-300 ${n === i ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
-                <div className="overflow-hidden"><code className="mb-2 ml-7 block w-fit max-w-[calc(100%-28px)] overflow-x-auto whitespace-nowrap rounded-[10px] bg-white/6 px-4 py-2.5 font-mono text-[13.5px]"><span className="text-moon-2">$ </span><span className="text-red">manydb</span>{x.cmd.slice('manydb'.length)}</code></div>
+                <div className="overflow-hidden" inert={n !== i}><code className="mb-2 ml-7 block w-fit max-w-[calc(100%-28px)] overflow-x-auto whitespace-nowrap rounded-[10px] bg-white/6 px-4 py-2.5 font-mono text-[13.5px]"><span className="text-moon-2">$ </span><span className="text-red">manydb</span>{x.cmd.slice('manydb'.length)}</code></div>
               </div>
             </li>
           ))}
