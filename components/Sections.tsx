@@ -10,7 +10,7 @@ import { Clip, CopyLine, EngineMark, Feature, Lead, Pill, Window } from './ui'
 
 const PAD = 'p-[clamp(28px,4.5vw,64px)]'
 // Bump after re-recording, so browsers that kept the old clips fetch the new ones.
-const CLIPS_V = 3
+const CLIPS_V = 4
 const PANEL = 'overflow-hidden rounded-[20px] ring-1 ring-white/[.06]'
 
 export function Nav() {
